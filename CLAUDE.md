@@ -418,7 +418,9 @@ Sin `disableDepthTestDistance` → no reaparece el efecto rayos X.
 2. **Nunca usar `Cesium.GeoJsonDataSource.load()`** — siempre crear entidades
    manualmente con `ds.entities.add()`.
 3. **Todos los billboards y labels** deben: posicionarse con
-   `surfacePosition(lng, lat)`, usar `verticalOrigin: BOTTOM`, y NO llevar
+   `surfacePosition(lng, lat)`, usar `verticalOrigin: BOTTOM` (excepción: los
+   símbolos centrados, como la estrella de las capitales, usan `CENTER`; con
+   `BOTTOM` aparecen desplazados al norte), y NO llevar
    `heightReference` (nada de `CLAMP_TO_GROUND`) ni `disableDepthTestDistance`.
 4. **Cualquier pin nuevo** debe calcular su región con `findRegionForPoint(lng, lat)`
    para integrarse en el sistema de filtrado.

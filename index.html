@@ -406,6 +406,57 @@
   }
   .controls-hint b { color: #c8a84b; font-weight: 600; }
 
+  /* ── Línea temporal ───────────────────────────────────────────────── */
+  #timeline {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(8, 6, 2, 0.92);
+    border-left: 3px solid #c8a84b;
+    border-radius: 4px;
+    padding: 8px 22px 10px;
+    z-index: 105;
+    text-align: center;
+  }
+  .timeline-titulo {
+    font-family: 'Cinzel', serif; font-size: 0.62rem;
+    letter-spacing: 0.25em; text-transform: uppercase; color: #8a6e1a;
+    margin-bottom: 4px;
+  }
+  #timeline-hitos {
+    position: relative; display: flex; gap: 56px; justify-content: center;
+  }
+  /* Línea que une los hitos (a la altura de los puntos) */
+  #timeline-hitos::before {
+    content: ''; position: absolute; left: 30px; right: 30px; top: 9px;
+    height: 2px; background: linear-gradient(to right, #8a6e1a, #c8a84b, #8a6e1a);
+  }
+  .timeline-hito {
+    position: relative; background: none; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 60px; padding: 0; color: #9a8060;
+    transition: color 0.15s;
+  }
+  .timeline-hito:hover { color: #e8d8a0; }
+  .hito-punto {
+    width: 14px; height: 14px; margin: 3px 0 4px; border-radius: 50%;
+    background: #1a1408; border: 2px solid #8a6e1a;
+    transition: all 0.15s;
+  }
+  .timeline-hito:hover .hito-punto { border-color: #c8a84b; }
+  .timeline-hito.active .hito-punto {
+    background: #FFD700; border-color: #fff4b2;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+  }
+  .hito-anio {
+    font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 600;
+  }
+  .timeline-hito.active { color: #f0d985; }
+  .hito-rey {
+    font-family: 'Crimson Text', serif; font-size: 0.75rem; font-style: italic;
+  }
+
+  /* Capas sin datos para el periodo activo */
+  .layer-item.unavailable { opacity: 0.35; }
+
   /* ── Tooltip ──────────────────────────────────────────────────────── */
   #tooltip {
     position: absolute; display: none;
@@ -568,6 +619,12 @@
   <b>Clic</b> · ver info
 </div>
 
+<!-- Línea temporal: un hito por periodo (se rellena desde PERIODOS) -->
+<div id="timeline">
+  <div class="timeline-titulo">Línea temporal</div>
+  <div id="timeline-hitos"></div>
+</div>
+
 <div id="tooltip">
   <button id="tooltip-close" title="Cerrar">×</button>
   <div class="name"></div>
@@ -576,14 +633,45 @@
 </div>
 
 <script>
-// ─── METADATA DE LAS 5 REGIONES ──────────────────────────────────────────
-const REGIONS = [
-  { region: "Nueva España",     label: "Nueva España",        color: "#d4a017" },
-  { region: "Nueva Granada",    label: "Nueva Granada",       color: "#8a5fa0" },
-  { region: "Perú",             label: "Perú",                color: "#c44848" },
-  { region: "Río de la Plata",  label: "Río de la Plata",     color: "#4880b8" },
-  { region: "Península",        label: "Península",           color: "#98681c" }
-];
+// ─── LÍNEA TEMPORAL: PERIODOS Y SUS REGIONES ────────────────────────────
+// Cada periodo tiene su GeoJSON de fronteras (properties: region, name,
+// type, desc) y sus propias regiones para el dropdown. Equivale a
+// PERIODO + REPRESENTACION en el futuro esquema PostGIS.
+const PERIODOS = {
+  1590: {
+    rey: 'Felipe II',
+    file: 'data/imperio-espanol-1590.geojson',
+    filtroLabel: 'Territorios',
+    regions: [
+      { region: "Península",              label: "Península",              color: "#98681c" },
+      { region: "Italia",                 label: "Italia",                 color: "#3f8f6b" },
+      { region: "Borgoña y Países Bajos", label: "Borgoña y Países Bajos", color: "#4880b8" },
+      { region: "Indias Occidentales",    label: "Indias Occidentales",    color: "#d4a017" },
+      { region: "Indias Orientales",      label: "Indias Orientales",      color: "#c44848" },
+      { region: "Imperio portugués",      label: "Imperio portugués",      color: "#2e8b8b" }
+    ]
+  },
+  1794: {
+    rey: 'Carlos IV',
+    file: 'data/imperio-espanol-1794.geojson',
+    filtroLabel: 'Virreinatos',
+    regions: [
+      { region: "Nueva España",     label: "Nueva España",        color: "#d4a017" },
+      { region: "Nueva Granada",    label: "Nueva Granada",       color: "#8a5fa0" },
+      { region: "Perú",             label: "Perú",                color: "#c44848" },
+      { region: "Río de la Plata",  label: "Río de la Plata",     color: "#4880b8" },
+      { region: "Península",        label: "Península",           color: "#98681c" }
+    ]
+  }
+};
+const PERIODO_INICIAL = 1794;
+// Las capas de pines (universidades, hospitales, ciudades) son datos de
+// 1794: solo se muestran en ese periodo.
+const PERIODO_PINES = 1794;
+let currentPeriod = PERIODO_INICIAL;
+
+const regionMeta = (periodo, region) =>
+  PERIODOS[periodo]?.regions.find(v => v.region === region);
 
 const HOME_VIEW = { lng: -50, lat: 15, alt: 18000000 };
 
@@ -696,7 +784,7 @@ viewer.camera.setView({
 });
 
 // ─── ESTADO ──────────────────────────────────────────────────────────────
-const regionEntities = new Map();
+const periodEntities = {};   // periodo -> Map(region -> [{ polygons, polylines }])
 const selectedFilters = new Set();
 const layerDataSources = {};  // layerKey -> Cesium.GeoJsonDataSource
 
@@ -758,7 +846,8 @@ viewer.scene.camera.moveEnd.addEventListener(() => {
 // virreinatos en el dropdown, los pines fuera de esos virreinatos
 // se ocultan también.
 // ═══════════════════════════════════════════════════════════════════════
-const regionPolygons = [];   // { region, ring: [[lng,lat],...], bbox: {...} }
+// periodo -> [{ region, ring: [[lng,lat],...], bbox: {...} }]
+const regionPolygons = {};
 
 function pointInPolygon(lng, lat, ring) {
   let inside = false;
@@ -784,8 +873,8 @@ function computeBbox(ring) {
   return { minLng, maxLng, minLat, maxLat };
 }
 
-function findRegionForPoint(lng, lat) {
-  for (const rp of regionPolygons) {
+function findRegionForPoint(lng, lat, periodo = PERIODO_PINES) {
+  for (const rp of regionPolygons[periodo] || []) {
     const b = rp.bbox;
     if (lng < b.minLng || lng > b.maxLng) continue;
     if (lat < b.minLat || lat > b.maxLat) continue;
@@ -795,19 +884,32 @@ function findRegionForPoint(lng, lat) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// PASO 1: CARGAR EL GEOJSON DE VIRREINATOS
+// PASO 1: CARGAR LAS FRONTERAS DE CADA PERIODO DE LA LÍNEA TEMPORAL
 // ═══════════════════════════════════════════════════════════════════════
-fetch('data/imperio-espanol-1794.geojson')
-  .then(r => { if (!r.ok) throw new Error('GeoJSON no encontrado'); return r.json(); })
-  .then(geojson => {
-    geojson.features.forEach(feature => {
-      const props = feature.properties;
-      const region = props.region;
-      const meta = REGIONS.find(v => v.region === region);
-      const colorStr = meta?.color || props.color || '#888';
+const goldOutline = Cesium.Color.fromCssColorString('#FFD700');
 
-      const fillColor = Cesium.Color.fromCssColorString(colorStr).withAlpha(0.45);
-      const goldOutline = Cesium.Color.fromCssColorString('#FFD700');
+function loadPeriodBorders(periodo) {
+  const conf = PERIODOS[periodo];
+  return fetch(conf.file)
+    .then(r => { if (!r.ok) throw new Error(`GeoJSON no encontrado: ${conf.file}`); return r.json(); })
+    .then(raw => (raw && raw.data && raw.data.type === 'FeatureCollection') ? raw.data : raw)
+    .then(geojson => addPeriodBorders(periodo, geojson));
+}
+
+function addPeriodBorders(periodo, geojson) {
+    const regionEntities = new Map();
+    periodEntities[periodo] = regionEntities;
+    regionPolygons[periodo] = [];
+    const fillByRegion = new Map();   // un material por región, no uno por polígono
+
+    geojson.features.forEach(feature => {
+      const props = { ...feature.properties, periodo };
+      const region = props.region;
+      if (!fillByRegion.has(region)) {
+        const colorStr = regionMeta(periodo, region)?.color || props.color || '#888';
+        fillByRegion.set(region, Cesium.Color.fromCssColorString(colorStr).withAlpha(0.45));
+      }
+      const fillColor = fillByRegion.get(region);
 
       const geom = feature.geometry;
       const polygons = geom.type === 'MultiPolygon' ? geom.coordinates : [geom.coordinates];
@@ -819,7 +921,7 @@ fetch('data/imperio-espanol-1794.geojson')
         if (!ring || ring.length < 3) return;
 
         // ── REGISTRAR EL ANILLO PARA POINT-IN-POLYGON LOOKUP ──
-        regionPolygons.push({
+        regionPolygons[periodo].push({
           region: region,
           ring:   ring,
           bbox:   computeBbox(ring)
@@ -854,8 +956,12 @@ fetch('data/imperio-espanol-1794.geojson')
       if (!regionEntities.has(region)) regionEntities.set(region, []);
       regionEntities.get(region).push(refs);
     });
+}
 
+Promise.all(Object.keys(PERIODOS).map(loadPeriodBorders))
+  .then(() => {
     buildDropdown();
+    buildTimeline();
     updateVisibility();
 
     // ════════════════════════════════════════════════════════════════════
@@ -1011,30 +1117,44 @@ function updateVisibility() {
   const isNoneMode = selectedFilters.has('__NONE__');
   const showAll = !isNoneMode && selectedFilters.size === 0;
 
-  // ── 1) Polígonos + polilíneas de virreinatos ──
-  regionEntities.forEach((featuresArr, regionName) => {
-    let visible;
-    if (isNoneMode) visible = false;
-    else if (showAll) visible = true;
-    else visible = selectedFilters.has(regionName);
+  // ── 1) Polígonos + polilíneas: solo los del periodo activo ──
+  Object.entries(periodEntities).forEach(([periodo, regionEntities]) => {
+    const isCurrent = Number(periodo) === currentPeriod;
+    regionEntities.forEach((featuresArr, regionName) => {
+      let visible;
+      if (!isCurrent || isNoneMode) visible = false;
+      else if (showAll) visible = true;
+      else visible = selectedFilters.has(regionName);
 
-    featuresArr.forEach(refs => {
-      refs.polygons.forEach(e => e.show = visible);
-      refs.polylines.forEach(e => e.show = visible);
+      featuresArr.forEach(refs => {
+        refs.polygons.forEach(e => e.show = visible);
+        refs.polylines.forEach(e => e.show = visible);
+      });
     });
   });
 
-  // ── 2) Pines de las capas de puntos: filtrar por su region calculada ──
+  // ── 2) Pines de las capas de puntos: periodo + region calculada ──
   POINT_LAYER_KEYS.forEach(key => {
     const ds = layerDataSources[key];
     if (!ds) return;
     ds.entities.values.forEach(entity => {
-      // Leer solo "region" (getValue() copiaría todas las propiedades de cada pin)
-      if (!entity.properties || !entity.properties.hasProperty('region')) return;
+      // Leer solo las propiedades necesarias (getValue() copiaría todas)
+      const p = entity.properties;
+      if (!p) return;
 
-      const r = entity.properties.region.getValue();
+      let r, inPeriod;
+      if (p.hasProperty('regiones')) {
+        // Capitales: región propia de cada periodo en el que existen
+        const regiones = p.regiones.getValue();
+        inPeriod = currentPeriod in regiones;
+        r = regiones[currentPeriod] ?? null;
+      } else if (p.hasProperty('region')) {
+        inPeriod = currentPeriod === PERIODO_PINES;
+        r = p.region.getValue();
+      } else return;
+
       let visible;
-      if (isNoneMode) visible = false;
+      if (!inPeriod || isNoneMode) visible = false;
       else if (showAll) visible = true;
       else visible = r !== null && selectedFilters.has(r);
 
@@ -1110,15 +1230,17 @@ handler.setInputAction(movement => {
     tooltip.style.setProperty('--accent', color);
     tooltip.querySelector('.name').textContent = props.title;
     tooltip.querySelector('.meta').textContent = conf ? conf.label : '';
-    tooltip.querySelector('.desc').textContent = props.description || '';
+    const desc = props.descripciones ? props.descripciones[currentPeriod] : props.description;
+    tooltip.querySelector('.desc').textContent = desc || '';
   }
-  // ─── Caso 2: Virreinato (polígono con region) ───
+  // ─── Caso 2: Territorio (polígono con region) ───
   else if (props.region) {
-    const meta = REGIONS.find(v => v.region === props.region);
+    const meta = regionMeta(props.periodo, props.region);
     const color = meta?.color || '#c8a84b';
     tooltip.style.setProperty('--accent', color);
     tooltip.querySelector('.name').textContent = props.name || '';
-    tooltip.querySelector('.meta').textContent = props.type || '';
+    tooltip.querySelector('.meta').textContent =
+      [props.type, props.periodo].filter(Boolean).join(' · ');
     tooltip.querySelector('.desc').textContent = props.desc || '';
   } else {
     tooltip.style.display = 'none';
@@ -1148,12 +1270,15 @@ if (tooltipClose) {
 }
 
 // ─── CONSTRUIR DROPDOWN VIRREINATOS ─────────────────────────────────────
-function buildDropdown() {
+// Regiones del periodo activo (se vuelve a llamar al cambiar de periodo)
+function renderDropdownItems() {
   const itemsContainer = document.getElementById('dropdown-items');
-  const toggleBtn = document.getElementById('dropdown-toggle');
-  const dropdown = document.getElementById('dropdown');
+  const conf = PERIODOS[currentPeriod];
+  const regionEntities = periodEntities[currentPeriod] || new Map();
+  itemsContainer.innerHTML = '';
+  document.querySelector('#dropdown-toggle .text').textContent = conf.filtroLabel;
 
-  REGIONS.forEach(v => {
+  conf.regions.forEach(v => {
     const featuresArr = regionEntities.get(v.region) || [];
     const item = document.createElement('div');
     item.className = 'dropdown-item';
@@ -1167,6 +1292,13 @@ function buildDropdown() {
     item.addEventListener('click', () => toggleFilter(v.region));
     itemsContainer.appendChild(item);
   });
+}
+
+function buildDropdown() {
+  const toggleBtn = document.getElementById('dropdown-toggle');
+  const dropdown = document.getElementById('dropdown');
+
+  renderDropdownItems();
 
   toggleBtn.addEventListener('click', e => {
     e.stopPropagation();
@@ -1201,6 +1333,51 @@ function updateDropdownUI() {
 }
 
 // ════════════════════════════════════════════════════════════════════════
+// LÍNEA TEMPORAL — un hito por periodo de PERIODOS
+// ════════════════════════════════════════════════════════════════════════
+// Cambiar de periodo solo cambia qué entidades se muestran (entity.show):
+// nada se recrea. Los filtros de región se reinician porque cada periodo
+// tiene sus propias regiones.
+function buildTimeline() {
+  const track = document.getElementById('timeline-hitos');
+  Object.entries(PERIODOS).forEach(([periodo, conf]) => {
+    const btn = document.createElement('button');
+    btn.className = 'timeline-hito';
+    btn.dataset.periodo = periodo;
+    btn.innerHTML = `<span class="hito-punto"></span>
+      <span class="hito-anio">${periodo}</span>
+      <span class="hito-rey">${conf.rey}</span>`;
+    btn.addEventListener('click', () => setPeriod(Number(periodo)));
+    track.appendChild(btn);
+  });
+  updateTimelineUI();
+}
+
+function setPeriod(periodo) {
+  if (periodo === currentPeriod || !PERIODOS[periodo]) return;
+  currentPeriod = periodo;
+  selectedFilters.clear();
+  tooltip.style.display = 'none';
+  renderDropdownItems();
+  updateTimelineUI();
+  updateVisibility();
+  viewer.scene.requestRender();
+}
+
+function updateTimelineUI() {
+  document.querySelectorAll('.timeline-hito').forEach(btn =>
+    btn.classList.toggle('active', Number(btn.dataset.periodo) === currentPeriod));
+  // Las capas de pines solo tienen datos del periodo PERIODO_PINES
+  document.querySelectorAll('.layer-item[data-layer]').forEach(item => {
+    const key = item.dataset.layer;
+    if (key === 'rutas' || key === 'capitales') return;
+    const unavailable = currentPeriod !== PERIODO_PINES;
+    item.classList.toggle('unavailable', unavailable);
+    item.title = unavailable ? `Datos disponibles solo para ${PERIODO_PINES}` : '';
+  });
+}
+
+// ════════════════════════════════════════════════════════════════════════
 // CAPITALES VIRREINALES — 5 entidades destacadas con estrella dorada
 // ════════════════════════════════════════════════════════════════════════
 // Se cargan como un CustomDataSource independiente (no GeoJSON) para
@@ -1208,12 +1385,21 @@ function updateDropdownUI() {
 // Se inyectan en `layerDataSources.capitales` para que el toggle del menú
 // las controle igual que las demás capas.
 
+// `desc`: una descripción por cada periodo en el que la ciudad es capital.
 const CAPITALES = [
-  { name: 'Madrid',             lng:  -3.7038,  lat:  40.4168, desc: 'Capital Metropolitana del Imperio. Sede de la Corte de Carlos IV y centro neurálgico de la administración colonial.' },
-  { name: 'Ciudad de México',   lng: -99.13,  lat:  19.43, desc: 'Capital del Virreinato de Nueva España. La mayor ciudad del Imperio en América, sede del Virrey y de la Real Audiencia.' },
-  { name: 'Lima',               lng: -77.04,  lat: -12.05, desc: 'Capital del Virreinato del Perú, la "Ciudad de los Reyes" (1535). Sede del Tribunal del Consulado y de la Universidad de San Marcos.' },
-  { name: 'Santa Fe de Bogotá', lng: -74.08,  lat:   4.71, desc: 'Capital del Virreinato de Nueva Granada (restablecido en 1739). Sede de la Real Audiencia y del Arzobispado.' },
-  { name: 'Buenos Aires',       lng: -58.38,  lat: -34.61, desc: 'Capital del Virreinato del Río de la Plata (1776). Su crecimiento desplazó a Lima como eje del comercio austral.' }
+  { name: 'Madrid',             lng:  -3.7038,  lat:  40.4168, desc: {
+      1590: 'Sede de la Corte desde 1561. Desde aquí y desde El Escorial gobierna Felipe II una monarquía unida a Portugal desde 1580.',
+      1794: 'Capital Metropolitana del Imperio. Sede de la Corte de Carlos IV y centro neurálgico de la administración colonial.' } },
+  { name: 'Ciudad de México',   lng: -99.13,  lat:  19.43, desc: {
+      1590: 'Capital del Virreinato de Nueva España (1535), del que dependen también las Filipinas.',
+      1794: 'Capital del Virreinato de Nueva España. La mayor ciudad del Imperio en América, sede del Virrey y de la Real Audiencia.' } },
+  { name: 'Lima',               lng: -77.04,  lat: -12.05, desc: {
+      1590: 'Capital del Virreinato del Perú (1542), que abarca toda la América del Sur española y la plata de Potosí.',
+      1794: 'Capital del Virreinato del Perú, la "Ciudad de los Reyes" (1535). Sede del Tribunal del Consulado y de la Universidad de San Marcos.' } },
+  { name: 'Santa Fe de Bogotá', lng: -74.08,  lat:   4.71, desc: {
+      1794: 'Capital del Virreinato de Nueva Granada (restablecido en 1739). Sede de la Real Audiencia y del Arzobispado.' } },
+  { name: 'Buenos Aires',       lng: -58.38,  lat: -34.61, desc: {
+      1794: 'Capital del Virreinato del Río de la Plata (1776). Su crecimiento desplazó a Lima como eje del comercio austral.' } }
 ];
 
 // Generar dinámicamente la imagen de estrella dorada (data URL)
@@ -1264,13 +1450,17 @@ function initCapitales() {
   const capDDC = hideOnMoveDDC();   // capitales: nombre siempre visible (sin LOD)
 
   CAPITALES.forEach(c => {
-    const capRegion = findRegionForPoint(c.lng, c.lat);
+    // Región de la capital en cada periodo en el que existe
+    const regiones = {};
+    for (const p of Object.keys(c.desc)) regiones[p] = findRegionForPoint(c.lng, c.lat, Number(p));
     ds.entities.add({
       position: surfacePosition(c.lng, c.lat),
       billboard: {
         image: starImg,
         scale: 0.5,
-        verticalOrigin:  Cesium.VerticalOrigin.BOTTOM,
+        // CENTER, no BOTTOM: la estrella está centrada en su canvas (no es
+        // un pin con punta). Con BOTTOM su centro quedaba ~14 px al norte.
+        verticalOrigin:  Cesium.VerticalOrigin.CENTER,
         distanceDisplayCondition: capDDC
       },
       label: {
@@ -1281,13 +1471,13 @@ function initCapitales() {
         outlineWidth: 3,
         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
         verticalOrigin:  Cesium.VerticalOrigin.BOTTOM,
-        pixelOffset: new Cesium.Cartesian2(0, -35),
+        pixelOffset: new Cesium.Cartesian2(0, -16),     // justo encima de la estrella
         distanceDisplayCondition: capDDC
       },
       properties: {
         title: c.name,
-        description: c.desc,
-        region: capRegion              // virreinato detectado
+        descripciones: c.desc,         // periodo -> texto
+        regiones: regiones             // periodo -> región detectada
       }
     });
   });
