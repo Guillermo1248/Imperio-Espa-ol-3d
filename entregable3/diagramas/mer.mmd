@@ -1,0 +1,107 @@
+erDiagram
+    ROLES ||--o{ USUARIOS : "tiene"
+    USUARIOS ||--o{ FAVORITOS : "guarda"
+    USUARIOS ||--o{ TERRITORIOS : "crea"
+    PERIODOS ||--o{ TERRITORIOS : "agrupa"
+    PERIODOS ||--o{ RUTAS : "agrupa"
+    PERIODOS ||--o{ BATALLAS : "agrupa"
+    TERRITORIOS ||--o{ TERRITORIO_ACONTECIMIENTO : ""
+    ACONTECIMIENTOS ||--o{ TERRITORIO_ACONTECIMIENTO : ""
+    TERRITORIOS ||--o{ TERRITORIO_PERSONAJE : ""
+    PERSONAJES ||--o{ TERRITORIO_PERSONAJE : ""
+    TERRITORIOS ||--o{ CIUDADES : "contiene"
+    FUENTES ||--o{ CITAS : "respalda"
+
+    ROLES {
+        int id PK
+        string nombre "Visitante, Usuario, Editor, Moderador, Administrador"
+    }
+    USUARIOS {
+        int id PK
+        int rol_id FK
+        string correo
+        string password_hash
+        bool activo
+    }
+    PERIODOS {
+        int id PK
+        int anio "1521, 1580, 1700, 1800"
+        string nombre
+    }
+    TERRITORIOS {
+        int id PK
+        int periodo_id FK
+        int creado_por FK
+        string nombre
+        string capital
+        text descripcion
+        string estado "Borrador o Publicado"
+        geometry geom "MULTIPOLYGON 4326"
+    }
+    CIUDADES {
+        int id PK
+        int territorio_id FK
+        string nombre
+        string tipo "ciudad o puerto"
+        int anio_fundacion
+        text descripcion
+        string estado
+        geometry geom "POINT 4326"
+    }
+    RUTAS {
+        int id PK
+        int periodo_id FK
+        string nombre
+        string origen
+        string destino
+        string tipo
+        string estado
+        geometry geom "LINESTRING 4326"
+    }
+    BATALLAS {
+        int id PK
+        int periodo_id FK
+        string nombre
+        date fecha
+        string resultado
+        string estado
+        geometry geom "POINT 4326"
+    }
+    PERSONAJES {
+        int id PK
+        string nombre
+        int anio_nacimiento
+        int anio_muerte
+        text biografia
+    }
+    ACONTECIMIENTOS {
+        int id PK
+        string titulo
+        int anio
+        text descripcion
+    }
+    FUENTES {
+        int id PK
+        string referencia
+        string enlace
+    }
+    CITAS {
+        int id PK
+        int fuente_id FK
+        string tipo_elemento "territorio, ruta, batalla..."
+        int elemento_id
+    }
+    FAVORITOS {
+        int id PK
+        int usuario_id FK
+        string tipo_elemento
+        int elemento_id
+    }
+    TERRITORIO_ACONTECIMIENTO {
+        int territorio_id FK
+        int acontecimiento_id FK
+    }
+    TERRITORIO_PERSONAJE {
+        int territorio_id FK
+        int personaje_id FK
+    }
