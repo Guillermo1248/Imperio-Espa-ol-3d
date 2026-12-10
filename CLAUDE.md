@@ -10,7 +10,7 @@ Visor cartográfico 3D interactivo del **Imperio Español en 1794** (reinado de
 Carlos IV, tras las Reformas Borbónicas). Construido con **CesiumJS 1.116**
 sobre imágenes satelitales de Esri (sin token, sin terrain provider real).
 
-Todo el código vive en un único archivo `index.html` (~1.500 líneas de HTML +
+Todo el código vive en un único archivo `visor.html` (~1.500 líneas de HTML +
 CSS + JS vanilla), sin frameworks ni bundlers.
 
 ---
@@ -19,7 +19,8 @@ CSS + JS vanilla), sin frameworks ni bundlers.
 
 ```
 imperio-espanol-1794/
-├── index.html                            ← todo el visor (HTML+CSS+JS)
+├── index.html                            ← página de presentación (GitHub Pages)
+├── visor.html                            ← todo el visor (HTML+CSS+JS)
 ├── server.py                             ← servidor HTTP local en puerto 8000
 ├── README.md
 │
@@ -58,10 +59,10 @@ imperio-espanol-1794/
 ```bash
 cd imperio-espanol-1794
 python3 server.py
-# abrir http://localhost:8000
+# abrir http://localhost:8000 (presentación) o /visor.html (visor)
 ```
 
-Alternativa: extensión **Live Server** de VS Code → clic derecho en `index.html`
+Alternativa: extensión **Live Server** de VS Code → clic derecho en `visor.html`
 → "Open with Live Server".
 
 ---
@@ -441,7 +442,7 @@ Sin `disableDepthTestDistance` → no reaparece el efecto rayos X.
 | HTTP 404 en una capa GeoJSON | Falta un archivo en `data/` | Verificar carpeta completa |
 | Galeón como bola gris | Modelo 3D no se carga | Verificar `galeon/scene.gltf` + `.bin` + `textures/` |
 | Pines gigantes | Faltan `pin_*.png` | Verificar los 3 pin_*.png en la raíz |
-| `POINT_LAYER_KEYS is not defined` | Versiones desincronizadas | Usar la última versión de `index.html` sin mezclar antiguas |
+| `POINT_LAYER_KEYS is not defined` | Versiones desincronizadas | Usar la última versión de `visor.html` sin mezclar antiguas |
 | Efecto rayos X | Alguien re-añadió `disableDepthTestDistance` | Eliminarlo de todos los billboards y labels |
 | Pines bailando otra vez | Alguien re-añadió `depthTestAgainstTerrain = true` | Volver a `false` |
 | Pines hundidos / congelón al soltar la cámara | Alguien re-añadió `CLAMP_TO_GROUND` o volvió a ocultar con `ds.show` | Ver Problema 6 |

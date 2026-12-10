@@ -12,7 +12,7 @@ Cada región puede verse en dos modos:
 
 ```
 imperio-espanol-1794/
-├── index.html                           Visor Cesium + menú de regiones
+├── visor.html                           Visor Cesium + menú de regiones
 ├── data/
 │   └── imperio-espanol-1794.geojson     73 features en 5 regiones
 ├── server.py                            Servidor HTTP local
@@ -115,7 +115,7 @@ El renderizado es totalmente **agnóstico al contenido del GeoJSON**. Para usar 
 
 1. Reemplaza `data/imperio-espanol-1794.geojson`.
 2. Asegúrate de que cada `Feature` tenga las propiedades: `region`, `name`, `type`, `parent`, `color`, `desc`.
-3. Ajusta el objeto `REGIONS` en `index.html` si añades regiones nuevas (define color unificado y posición de cámara).
+3. Ajusta el objeto `REGIONS` en `visor.html` si añades regiones nuevas (define color unificado y posición de cámara).
 
 ---
 
