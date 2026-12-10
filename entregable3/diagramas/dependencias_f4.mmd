@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph F4["Fase 4 · Pruebas y validación"]
+    A25["ATL-25<br/>Plan de pruebas"]:::f4
+    A26["ATL-26<br/>Pruebas unitarias"]:::f4
+    A27["ATL-27<br/>Integración y funcional"]:::f4
+    A28["ATL-28<br/>Pruebas seguridad"]:::f4
+    A29["ATL-29<br/>Carga y rendimiento"]:::f4
+    A30["ATL-30<br/>Usabilidad"]:::f4
+    A31["ATL-31<br/>Versión candidata"]:::f4
+  end
+  subgraph EXT["Dependencias de fases anteriores"]
+    A21["ATL-21<br/>Panel de administración"]:::ext
+    A24["ATL-24<br/>Documentación"]:::ext
+  end
+  A21 --> A25
+  A24 --> A25
+  A25 --> A26
+  A25 --> A27
+  A26 --> A27
+  A27 --> A28
+  A27 --> A29
+  A27 --> A30
+  A28 --> A31
+  A29 --> A31
+  A30 --> A31
+  classDef f1 fill:#e8eefc,stroke:#1f4e8c,color:#000
+  classDef f2 fill:#fdf1d6,stroke:#8a6e1a,color:#000
+  classDef f3 fill:#e3f1e3,stroke:#4a6b3a,color:#000
+  classDef f4 fill:#f9e0e0,stroke:#9b1b30,color:#000
+  classDef f5 fill:#ece3f4,stroke:#6a4c93,color:#000
+  classDef f6 fill:#eeeeee,stroke:#555555,color:#000
+  classDef ext fill:#ffffff,stroke:#999999,stroke-dasharray:4 3,color:#555

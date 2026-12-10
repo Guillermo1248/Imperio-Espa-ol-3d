@@ -1,0 +1,18 @@
+flowchart LR
+  F1["Fase 1<br/>Planificación inicial<br/>ATL-01 a ATL-06 · 20 h<br/>Hito H1: Plan aprobado"]:::f1
+  F2["Fase 2<br/>Análisis y diseño<br/>ATL-07 a ATL-14 · 43 h<br/>Hito H2: Diseño aprobado"]:::f2
+  F1 --> F2
+  F3["Fase 3<br/>Desarrollo e implementación<br/>ATL-15 a ATL-24 · 96 h<br/>Hito H3: App en Compose"]:::f3
+  F2 --> F3
+  F4["Fase 4<br/>Pruebas y validación<br/>ATL-25 a ATL-31 · 36 h<br/>Hito H4: Versión candidata"]:::f4
+  F3 --> F4
+  F5["Fase 5<br/>Despliegue y puesta en marcha<br/>ATL-32 a ATL-41 · 45 h<br/>Hito H5: Producción en marcha"]:::f5
+  F4 --> F5
+  F6["Fase 6<br/>Mantenimiento y soporte<br/>ATL-42 a ATL-47 · 26 h<br/>Hito H6: Mantenimiento"]:::f6
+  F5 --> F6
+  classDef f1 fill:#e8eefc,stroke:#1f4e8c,color:#000
+  classDef f2 fill:#fdf1d6,stroke:#8a6e1a,color:#000
+  classDef f3 fill:#e3f1e3,stroke:#4a6b3a,color:#000
+  classDef f4 fill:#f9e0e0,stroke:#9b1b30,color:#000
+  classDef f5 fill:#ece3f4,stroke:#6a4c93,color:#000
+  classDef f6 fill:#eeeeee,stroke:#555555,color:#000

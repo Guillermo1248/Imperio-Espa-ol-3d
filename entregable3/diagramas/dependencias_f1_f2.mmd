@@ -1,0 +1,44 @@
+flowchart LR
+  subgraph F1["Fase 1 · Planificación inicial"]
+    A01["ATL-01<br/>Alcance y MVP"]:::f1
+    A02["ATL-02<br/>Periodos y fuentes"]:::f1
+    A03["ATL-03<br/>Inventario recursos"]:::f1
+    A04["ATL-04<br/>Cronograma y Jira"]:::f1
+    A05["ATL-05<br/>Matriz de riesgos"]:::f1
+    A06["ATL-06<br/>Repo y Pages"]:::f1
+  end
+  subgraph F2["Fase 2 · Análisis y diseño"]
+    A07["ATL-07<br/>Requisitos"]:::f2
+    A08["ATL-08<br/>Roles y permisos"]:::f2
+    A09["ATL-09<br/>Diseño de la BD"]:::f2
+    A10["ATL-10<br/>Diseño de la API"]:::f2
+    A11["ATL-11<br/>Prototipo Figma"]:::f2
+    A12["ATL-12<br/>Arquitectura y red"]:::f2
+    A13["ATL-13<br/>Diseño Compose"]:::f2
+    A14["ATL-14<br/>Seguridad y HA"]:::f2
+  end
+  A01 --> A02
+  A01 --> A03
+  A01 --> A04
+  A03 --> A04
+  A01 --> A05
+  A04 --> A06
+  A01 --> A07
+  A07 --> A08
+  A02 --> A09
+  A07 --> A09
+  A08 --> A09
+  A08 --> A10
+  A09 --> A10
+  A07 --> A11
+  A07 --> A12
+  A12 --> A13
+  A12 --> A14
+  A13 --> A14
+  classDef f1 fill:#e8eefc,stroke:#1f4e8c,color:#000
+  classDef f2 fill:#fdf1d6,stroke:#8a6e1a,color:#000
+  classDef f3 fill:#e3f1e3,stroke:#4a6b3a,color:#000
+  classDef f4 fill:#f9e0e0,stroke:#9b1b30,color:#000
+  classDef f5 fill:#ece3f4,stroke:#6a4c93,color:#000
+  classDef f6 fill:#eeeeee,stroke:#555555,color:#000
+  classDef ext fill:#ffffff,stroke:#999999,stroke-dasharray:4 3,color:#555

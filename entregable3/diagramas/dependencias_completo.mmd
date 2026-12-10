@@ -1,0 +1,139 @@
+flowchart LR
+  subgraph F1["Fase 1 · Planificación inicial"]
+    A01["ATL-01<br/>Alcance y MVP"]:::f1
+    A02["ATL-02<br/>Periodos y fuentes"]:::f1
+    A03["ATL-03<br/>Inventario recursos"]:::f1
+    A04["ATL-04<br/>Cronograma y Jira"]:::f1
+    A05["ATL-05<br/>Matriz de riesgos"]:::f1
+    A06["ATL-06<br/>Repo y Pages"]:::f1
+  end
+  subgraph F2["Fase 2 · Análisis y diseño"]
+    A07["ATL-07<br/>Requisitos"]:::f2
+    A08["ATL-08<br/>Roles y permisos"]:::f2
+    A09["ATL-09<br/>Diseño de la BD"]:::f2
+    A10["ATL-10<br/>Diseño de la API"]:::f2
+    A11["ATL-11<br/>Prototipo Figma"]:::f2
+    A12["ATL-12<br/>Arquitectura y red"]:::f2
+    A13["ATL-13<br/>Diseño Compose"]:::f2
+    A14["ATL-14<br/>Seguridad y HA"]:::f2
+  end
+  subgraph F3["Fase 3 · Desarrollo e implementación"]
+    A15["ATL-15<br/>Entorno desarrollo"]:::f3
+    A16["ATL-16<br/>Implementar BD"]:::f3
+    A17["ATL-17<br/>Backend Flask"]:::f3
+    A18["ATL-18<br/>Frontend mapa"]:::f3
+    A19["ATL-19<br/>Fichas y búsqueda"]:::f3
+    A20["ATL-20<br/>Integración front-API"]:::f3
+    A21["ATL-21<br/>Panel de administración"]:::f3
+    A22["ATL-22<br/>Docker Compose"]:::f3
+    A23["ATL-23<br/>Bash y Ansible"]:::f3
+    A24["ATL-24<br/>Documentación"]:::f3
+  end
+  subgraph F4["Fase 4 · Pruebas y validación"]
+    A25["ATL-25<br/>Plan de pruebas"]:::f4
+    A26["ATL-26<br/>Pruebas unitarias"]:::f4
+    A27["ATL-27<br/>Integración y funcional"]:::f4
+    A28["ATL-28<br/>Pruebas seguridad"]:::f4
+    A29["ATL-29<br/>Carga y rendimiento"]:::f4
+    A30["ATL-30<br/>Usabilidad"]:::f4
+    A31["ATL-31<br/>Versión candidata"]:::f4
+  end
+  subgraph F5["Fase 5 · Despliegue y puesta en marcha"]
+    A32["ATL-32<br/>VM Ubuntu"]:::f5
+    A33["ATL-33<br/>Docker y hardening"]:::f5
+    A34["ATL-34<br/>Despliegue stack"]:::f5
+    A35["ATL-35<br/>Nginx HTTPS UFW"]:::f5
+    A36["ATL-36<br/>Fail2ban y VPN"]:::f5
+    A37["ATL-37<br/>Prometheus y Grafana"]:::f5
+    A38["ATL-38<br/>Copias Restic"]:::f5
+    A39["ATL-39<br/>Restauración probada"]:::f5
+    A40["ATL-40<br/>Pruebas finales"]:::f5
+    A41["ATL-41<br/>Puesta en marcha"]:::f5
+  end
+  subgraph F6["Fase 6 · Mantenimiento y soporte"]
+    A42["ATL-42<br/>Supervisión"]:::f6
+    A43["ATL-43<br/>Registros"]:::f6
+    A44["ATL-44<br/>Actualizaciones"]:::f6
+    A45["ATL-45<br/>Copias y restauración"]:::f6
+    A46["ATL-46<br/>Nuevo contenido"]:::f6
+    A47["ATL-47<br/>Mejoras"]:::f6
+  end
+  A01 --> A02
+  A01 --> A03
+  A01 --> A04
+  A03 --> A04
+  A01 --> A05
+  A04 --> A06
+  A01 --> A07
+  A07 --> A08
+  A02 --> A09
+  A07 --> A09
+  A08 --> A09
+  A08 --> A10
+  A09 --> A10
+  A07 --> A11
+  A07 --> A12
+  A12 --> A13
+  A12 --> A14
+  A13 --> A14
+  A06 --> A15
+  A02 --> A16
+  A09 --> A16
+  A15 --> A16
+  A10 --> A17
+  A16 --> A17
+  A11 --> A18
+  A15 --> A18
+  A18 --> A19
+  A17 --> A20
+  A19 --> A20
+  A17 --> A21
+  A20 --> A21
+  A13 --> A22
+  A20 --> A22
+  A22 --> A23
+  A21 --> A24
+  A22 --> A24
+  A21 --> A25
+  A24 --> A25
+  A25 --> A26
+  A25 --> A27
+  A26 --> A27
+  A27 --> A28
+  A27 --> A29
+  A27 --> A30
+  A28 --> A31
+  A29 --> A31
+  A30 --> A31
+  A14 --> A32
+  A31 --> A32
+  A32 --> A33
+  A23 --> A34
+  A33 --> A34
+  A34 --> A35
+  A35 --> A36
+  A34 --> A37
+  A36 --> A37
+  A34 --> A38
+  A38 --> A39
+  A35 --> A40
+  A36 --> A40
+  A37 --> A40
+  A39 --> A40
+  A40 --> A41
+  A41 --> A42
+  A41 --> A43
+  A41 --> A44
+  A39 --> A45
+  A41 --> A45
+  A41 --> A46
+  A43 --> A47
+  A44 --> A47
+  A46 --> A47
+  classDef f1 fill:#e8eefc,stroke:#1f4e8c,color:#000
+  classDef f2 fill:#fdf1d6,stroke:#8a6e1a,color:#000
+  classDef f3 fill:#e3f1e3,stroke:#4a6b3a,color:#000
+  classDef f4 fill:#f9e0e0,stroke:#9b1b30,color:#000
+  classDef f5 fill:#ece3f4,stroke:#6a4c93,color:#000
+  classDef f6 fill:#eeeeee,stroke:#555555,color:#000
+  classDef ext fill:#ffffff,stroke:#999999,stroke-dasharray:4 3,color:#555

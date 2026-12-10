@@ -1,0 +1,25 @@
+flowchart TB
+  U["Usuario público<br/>(navegador)"]
+  A["Administrador"]
+  VPN["Servidor VPN<br/>WireGuard · 10.8.0.1"]
+  A -->|"VPN 51820/UDP"| VPN
+  subgraph SRV["Servidor Ubuntu Server · 192.168.10.10 · UFW + Fail2ban"]
+    subgraph NET["Red Docker atlas_net · 172.20.0.0/24"]
+      NGX["Nginx<br/>proxy inverso + HTTPS<br/>172.20.0.10"]
+      FE["Frontend<br/>HTML · CSS · JS · MapLibre<br/>172.20.0.11"]
+      BE["Backend Flask<br/>API REST + JWT<br/>172.20.0.20"]
+      DB[("PostgreSQL + PostGIS<br/>172.20.0.30")]
+      PRO["Prometheus<br/>172.20.0.40"]
+      GRA["Grafana<br/>172.20.0.41"]
+    end
+    RES["Restic<br/>copias cifradas"]
+  end
+  U -->|"HTTPS 443<br/>(80 redirige)"| NGX
+  VPN -->|"HTTPS 443 · SSH 22<br/>Grafana 3000 · Prometheus 9090"| NGX
+  NGX -->|"contenido estático"| FE
+  NGX -->|"API REST"| BE
+  BE -->|"SQL 5432"| DB
+  RES -->|copias| DB
+  NGX -.->|métricas| PRO
+  BE -.->|métricas| PRO
+  GRA -->|"consultas PromQL"| PRO

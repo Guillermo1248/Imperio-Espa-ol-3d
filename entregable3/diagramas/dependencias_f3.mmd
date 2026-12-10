@@ -1,0 +1,46 @@
+flowchart LR
+  subgraph F3["Fase 3 · Desarrollo e implementación"]
+    A15["ATL-15<br/>Entorno desarrollo"]:::f3
+    A16["ATL-16<br/>Implementar BD"]:::f3
+    A17["ATL-17<br/>Backend Flask"]:::f3
+    A18["ATL-18<br/>Frontend mapa"]:::f3
+    A19["ATL-19<br/>Fichas y búsqueda"]:::f3
+    A20["ATL-20<br/>Integración front-API"]:::f3
+    A21["ATL-21<br/>Panel de administración"]:::f3
+    A22["ATL-22<br/>Docker Compose"]:::f3
+    A23["ATL-23<br/>Bash y Ansible"]:::f3
+    A24["ATL-24<br/>Documentación"]:::f3
+  end
+  subgraph EXT["Dependencias de fases anteriores"]
+    A06["ATL-06<br/>Repo y Pages"]:::ext
+    A02["ATL-02<br/>Periodos y fuentes"]:::ext
+    A09["ATL-09<br/>Diseño de la BD"]:::ext
+    A10["ATL-10<br/>Diseño de la API"]:::ext
+    A11["ATL-11<br/>Prototipo Figma"]:::ext
+    A13["ATL-13<br/>Diseño Compose"]:::ext
+  end
+  A06 --> A15
+  A02 --> A16
+  A09 --> A16
+  A15 --> A16
+  A10 --> A17
+  A16 --> A17
+  A11 --> A18
+  A15 --> A18
+  A18 --> A19
+  A17 --> A20
+  A19 --> A20
+  A17 --> A21
+  A20 --> A21
+  A13 --> A22
+  A20 --> A22
+  A22 --> A23
+  A21 --> A24
+  A22 --> A24
+  classDef f1 fill:#e8eefc,stroke:#1f4e8c,color:#000
+  classDef f2 fill:#fdf1d6,stroke:#8a6e1a,color:#000
+  classDef f3 fill:#e3f1e3,stroke:#4a6b3a,color:#000
+  classDef f4 fill:#f9e0e0,stroke:#9b1b30,color:#000
+  classDef f5 fill:#ece3f4,stroke:#6a4c93,color:#000
+  classDef f6 fill:#eeeeee,stroke:#555555,color:#000
+  classDef ext fill:#ffffff,stroke:#999999,stroke-dasharray:4 3,color:#555
