@@ -434,6 +434,20 @@ Sin `disableDepthTestDistance` → no reaparece el efecto rayos X.
 
 ---
 
+## 🧾 Flujo con Jira (tablero SCRUM)
+
+El tablero es el proyecto **SCRUM** de Jira (`guillermodelpinosalas.atlassian.net`,
+tablero 1). Columnas: Por hacer → En curso → En revisión → Finalizado.
+
+1. Cada rama, commit y título de PR de una tarea debe incluir la clave de la
+   tarea, por ejemplo `SCRUM-1` (rama `SCRUM-1-nombre-corto`).
+2. Al **fusionar** el PR, una regla de automatización de Jira mueve la tarea
+   a **Finalizado**. Hacer push o commit directo no la mueve.
+3. Alternativa sin PR: un commit con `SCRUM-1 #done` en el mensaje también
+   puede hacer la transición (depende de la app GitHub para Atlassian).
+
+---
+
 ## 🐛 Errores comunes al ejecutar
 
 | Síntoma | Causa | Solución |
