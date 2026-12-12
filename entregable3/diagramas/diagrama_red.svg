@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1080" width="2000" height="1080" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a2A1F1A" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#2A1F1A"/></marker><marker id="a9B1B30" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#9B1B30"/></marker><marker id="a2F4A82" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#2F4A82"/></marker><marker id="a4A6B3A" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#4A6B3A"/></marker></defs>
+<rect width="2000" height="1080" fill="#fff"/>
+<text x="1000" y="38" text-anchor="middle" font-size="28" font-weight="bold" fill="#2A1F1A">Atlas histórico 3D del Imperio español · Diagrama de red</text>
+<rect x="20" y="70" width="210" height="940" rx="14" fill="#F2E8D3" stroke="#8a6e1a" stroke-width="2.5" /><text x="38" y="102" font-size="21" font-weight="bold" fill="#8a6e1a">Internet / clientes</text>
+<rect x="260" y="70" width="1720" height="940" rx="14" fill="#FBF6EA" stroke="#6E5E4E" stroke-width="2.5" /><text x="278" y="102" font-size="21" font-weight="bold" fill="#6E5E4E">LAN de laboratorio · 10.10.10.0/24 · Router 10.10.10.1</text>
+<rect x="720" y="110" width="1240" height="880" rx="14" fill="#FFFDF6" stroke="#9B1B30" stroke-width="2.5" /><text x="738" y="142" font-size="21" font-weight="bold" fill="#9B1B30">Servidor Ubuntu Server 24.04 · 10.10.10.10 · UFW + Fail2ban</text>
+<rect x="760" y="170" width="930" height="660" rx="14" fill="#F3F7EE" stroke="#4A6B3A" stroke-width="2.5" stroke-dasharray="8 6"/><text x="778" y="202" font-size="21" font-weight="bold" fill="#4A6B3A">Red Docker atlas_net · 172.20.0.0/24</text>
+<rect x="40" y="215" width="170" height="110" rx="10" fill="#FFF8E8" stroke="#2A1F1A" stroke-width="3"/>
+<text x="125" y="255" text-anchor="middle" font-size="21" font-weight="bold" fill="#2A1F1A">Usuario público</text>
+<text x="125" y="280" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">navegador</text>
+<rect x="40" y="830" width="170" height="110" rx="10" fill="#FFF8E8" stroke="#2A1F1A" stroke-width="3"/>
+<text x="125" y="870" text-anchor="middle" font-size="21" font-weight="bold" fill="#2A1F1A">Administrador</text>
+<text x="125" y="895" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">VPN 10.8.0.2</text>
+<rect x="330" y="830" width="230" height="110" rx="10" fill="#FFF8E8" stroke="#8a6e1a" stroke-width="3"/>
+<text x="445" y="859" text-anchor="middle" font-size="21" font-weight="bold" fill="#8a6e1a">Servidor VPN</text>
+<text x="445" y="884" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">WireGuard · 10.10.10.5</text>
+<text x="445" y="909" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">wg0 10.8.0.1</text>
+<rect x="800" y="215" width="220" height="110" rx="10" fill="#FFF8E8" stroke="#9B1B30" stroke-width="3"/>
+<text x="910" y="244" text-anchor="middle" font-size="21" font-weight="bold" fill="#9B1B30">Nginx</text>
+<text x="910" y="269" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">proxy inverso + HTTPS</text>
+<text x="910" y="294" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">172.20.0.10</text>
+<rect x="1120" y="218" width="220" height="120" rx="10" fill="#FFF8E8" stroke="#2A1F1A" stroke-width="3"/>
+<text x="1230" y="241" text-anchor="middle" font-size="21" font-weight="bold" fill="#2A1F1A">Frontend</text>
+<text x="1230" y="266" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">HTML · CSS · JS</text>
+<text x="1230" y="291" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">MapLibre</text>
+<text x="1230" y="316" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">172.20.0.11</text>
+<rect x="1120" y="415" width="220" height="110" rx="10" fill="#FFF8E8" stroke="#2A1F1A" stroke-width="3"/>
+<text x="1230" y="444" text-anchor="middle" font-size="21" font-weight="bold" fill="#2A1F1A">Backend Flask</text>
+<text x="1230" y="469" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">API REST + JWT</text>
+<text x="1230" y="494" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">172.20.0.20</text>
+<path d="M1420 426 v88 a120 16 0 0 0 240 0 v-88 a120 16 0 0 0 -240 0 a120 16 0 0 0 240 0" fill="#FFF8E8" stroke="#2F4A82" stroke-width="3"/>
+<text x="1540" y="472" text-anchor="middle" font-size="21" font-weight="bold" fill="#2F4A82">PostgreSQL</text><text x="1540" y="498" text-anchor="middle" font-size="17" fill="#2A1F1A">PostGIS · 172.20.0.30</text>
+<rect x="1120" y="640" width="220" height="110" rx="10" fill="#FFF8E8" stroke="#2A1F1A" stroke-width="3"/>
+<text x="1230" y="680" text-anchor="middle" font-size="21" font-weight="bold" fill="#2A1F1A">Prometheus</text>
+<text x="1230" y="705" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">172.20.0.40</text>
+<rect x="1430" y="640" width="220" height="110" rx="10" fill="#FFF8E8" stroke="#2A1F1A" stroke-width="3"/>
+<text x="1540" y="680" text-anchor="middle" font-size="21" font-weight="bold" fill="#2A1F1A">Grafana</text>
+<text x="1540" y="705" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">172.20.0.41</text>
+<rect x="1730" y="415" width="200" height="110" rx="10" fill="#FFF8E8" stroke="#4A6B3A" stroke-width="3"/>
+<text x="1830" y="444" text-anchor="middle" font-size="21" font-weight="bold" fill="#4A6B3A">Restic</text>
+<text x="1830" y="469" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">copias cifradas</text>
+<text x="1830" y="494" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">e incrementales</text>
+<rect x="780" y="870" width="560" height="90" rx="10" fill="#FFF8E8" stroke="#2A1F1A" stroke-width="3"/>
+<text x="1060" y="900" text-anchor="middle" font-size="21" font-weight="bold" fill="#2A1F1A">Host Ubuntu Server</text>
+<text x="1060" y="925" text-anchor="middle" font-size="17" font-weight="normal" fill="#2A1F1A">SSH 22 · Docker Engine · UFW · Fail2ban · Certbot</text>
+<path d="M210 270 H800" fill="none" stroke="#9B1B30" stroke-width="3"  marker-end="url(#a9B1B30)"/>
+<rect x="406.8" y="210" width="196.4" height="50" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="505" y="230" text-anchor="middle" font-size="17" fill="#9B1B30">HTTPS 443</text>
+<text x="505" y="252" text-anchor="middle" font-size="17" fill="#9B1B30">(80 redirige a 443)</text>
+<path d="M1020 270 H1120" fill="none" stroke="#2A1F1A" stroke-width="3"  marker-end="url(#a2A1F1A)"/>
+<rect x="1024.6" y="230" width="90.8" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1070" y="250" text-anchor="middle" font-size="17" fill="#2A1F1A">estático</text>
+<path d="M910 325 V470 H1120" fill="none" stroke="#2A1F1A" stroke-width="3"  marker-end="url(#a2A1F1A)"/>
+<rect x="969.6" y="429" width="90.8" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1015" y="449" text-anchor="middle" font-size="17" fill="#2A1F1A">API REST</text>
+<path d="M1230 325 V415" fill="none" stroke="#2A1F1A" stroke-width="3"  marker-end="url(#a2A1F1A)"/>
+<rect x="1229.6" y="356" width="90.8" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1275" y="376" text-anchor="middle" font-size="17" fill="#2A1F1A">API REST</text>
+<path d="M1340 470 H1420" fill="none" stroke="#2F4A82" stroke-width="3"  marker-end="url(#a2F4A82)"/>
+<rect x="1334.6" y="430" width="90.8" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1380" y="450" text-anchor="middle" font-size="17" fill="#2F4A82">SQL 5432</text>
+<path d="M1730 470 H1660" fill="none" stroke="#4A6B3A" stroke-width="3"  marker-end="url(#a4A6B3A)"/>
+<rect x="1659.2" y="430" width="71.6" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1695" y="450" text-anchor="middle" font-size="17" fill="#4A6B3A">copias</text>
+<path d="M1180 525 V640" fill="none" stroke="#2A1F1A" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a2A1F1A)"/>
+<rect x="1134.6" y="570" width="90.8" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1180" y="590" text-anchor="middle" font-size="17" fill="#2A1F1A">métricas</text>
+<path d="M840 325 V695 H1120" fill="none" stroke="#2A1F1A" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a2A1F1A)"/>
+<rect x="934.6" y="654" width="90.8" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="980" y="674" text-anchor="middle" font-size="17" fill="#2A1F1A">métricas</text>
+<path d="M1540 530 V585 H1300 V640" fill="none" stroke="#2A1F1A" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a2A1F1A)"/>
+<rect x="1374.6" y="556" width="90.8" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1420" y="576" text-anchor="middle" font-size="17" fill="#2A1F1A">métricas</text>
+<path d="M1430 695 H1340" fill="none" stroke="#2A1F1A" stroke-width="3"  marker-end="url(#a2A1F1A)"/>
+<rect x="1301.2" y="758" width="167.6" height="28" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="1385" y="778" text-anchor="middle" font-size="17" fill="#2A1F1A">consultas PromQL</text>
+<path d="M210 885 H330" fill="none" stroke="#8a6e1a" stroke-width="3"  marker-end="url(#a8a6e1a)"/>
+<rect x="219.8" y="817" width="100.39999999999999" height="50" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="270" y="837" text-anchor="middle" font-size="17" fill="#8a6e1a">VPN</text>
+<text x="270" y="859" text-anchor="middle" font-size="17" fill="#8a6e1a">51820/UDP</text>
+<path d="M560 885 H780" fill="none" stroke="#8a6e1a" stroke-width="3"  marker-end="url(#a8a6e1a)"/>
+<rect x="576.6" y="784" width="186.79999999999998" height="72" rx="5" fill="#fff" fill-opacity=".92"/>
+<text x="670" y="804" text-anchor="middle" font-size="17" fill="#8a6e1a">SSH 22 · HTTPS 443</text>
+<text x="670" y="826" text-anchor="middle" font-size="17" fill="#8a6e1a">Grafana 3000</text>
+<text x="670" y="848" text-anchor="middle" font-size="17" fill="#8a6e1a">Prometheus 9090</text>
+<g font-size="17" fill="#2A1F1A"><line x1="790" y1="1038" x2="850" y2="1038" stroke="#2A1F1A" stroke-width="3" marker-end="url(#a2A1F1A)"/><text x="860" y="1044">tráfico de servicio</text>
+<line x1="1060" y1="1038" x2="1120" y2="1038" stroke="#2A1F1A" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a2A1F1A)"/><text x="1130" y="1044">métricas</text>
+<text x="1250" y="1044">Red VPN 10.8.0.0/24 · UFW limita 22, 3000 y 9090 a esa subred</text></g>
+</svg>
